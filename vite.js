@@ -3,7 +3,7 @@ import { mergeConfig } from 'vite'
 /**
  * @type {import('rollup').ExternalOption}
  */
-export const external = [/^@duplicis\/(?!components).*/, 'svelte']
+export const external = [/^@duplicis\/(?!components|assets).*/, /^svelte(?:\/|$)/]
 
 /**
  * @param {import('rollup').InputOption} entry
@@ -15,6 +15,7 @@ export const duplicis = (entry) => ({
     return mergeConfig(
       /** @type {import('vite').UserConfig} */ ({
         build: {
+          cssTarget: 'chrome130',
           lib: {
             entry,
             formats: ['es'],
